@@ -1,0 +1,94 @@
+/* Первый экран с параллаксом в три слоя по образцу «в сети» parallax-vet-obrazets (Сергей 20.12: вариант 1 на все сайты ветклиник).
+   Дальний слой — фон с лапками и мягким светом, средний — котёнок, ближний — щенок, впереди «холм» цвета следующего блока.
+   Без движения («меньше движения», версия для слабовидящих) — неподвижный первый экран обычной высоты. */
+.v01{--pxbg:#d6f0e7;--pxpaw:rgba(20,48,42,.08);--pxglow:rgba(255,255,255,.92);--pxg:var(--bg);--pxline:var(--accent);--pxsh:rgba(15,43,37,.25)}
+.v08{--pxbg:#ffd84a;--pxpaw:rgba(0,0,0,.075);--pxglow:rgba(255,243,196,.95);--pxg:#fff3c4;--pxline:#1a1a1a;--pxsh:rgba(74,66,32,.3)}
+.v15{--pxbg:#101010;--pxpaw:rgba(255,255,255,.05);--pxglow:rgba(255,90,54,.22);--pxg:var(--alt);--pxline:var(--accent);--pxsh:rgba(0,0,0,.55)}
+html[data-alt="1"] .v01{--pxbg:#122823;--pxpaw:rgba(228,244,239,.06);--pxglow:rgba(63,209,179,.2);--pxsh:rgba(0,0,0,.5)}
+html[data-alt="1"] .v08{--pxbg:#16140b;--pxpaw:rgba(255,216,74,.08);--pxglow:rgba(255,216,74,.15);--pxg:#1e1b0d;--pxline:#ffd84a;--pxsh:rgba(0,0,0,.55)}
+html[data-alt="1"] .v15{--pxbg:#e6e2da;--pxpaw:rgba(0,0,0,.06);--pxglow:rgba(255,90,54,.16);--pxg:var(--bg);--pxsh:rgba(60,50,40,.3)}
+
+.pxs{--hh:74px;--gh:clamp(70px,11svh,120px);position:relative;height:calc(170vh - var(--hh));height:calc(170svh - var(--hh))}
+.pxstage{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));min-height:460px;overflow:hidden;background:var(--pxbg);isolation:isolate;color:var(--fg)}
+.px{position:absolute;will-change:transform;pointer-events:none}
+.px img{display:block;width:100%;height:auto}
+.px-back{inset:-6% -5%;background:radial-gradient(closest-side at 72% 62%,var(--pxglow),transparent 100%),var(--pxbg)}
+.px-back::after{content:"";position:absolute;inset:0;background-color:var(--pxpaw);-webkit-mask:var(--pawimg) 0 0/260px 260px;mask:var(--pawimg) 0 0/260px 260px}
+.pxs{--pawimg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 24 24'%3E%3Cg transform='translate(1 1) scale(.9)'%3E%3Ccircle cx='7' cy='9' r='2'/%3E%3Ccircle cx='12' cy='6' r='2'/%3E%3Ccircle cx='17' cy='9' r='2'/%3E%3Cpath d='M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 2s-4 0-4-2z'/%3E%3C/g%3E%3C/svg%3E")}
+.px-paws{inset:-8% -6%}
+.px-paws svg{position:absolute;fill:var(--pxpaw)}
+.px-mid{left:49%;bottom:-3%;width:min(28vw,50svh);z-index:3;transform-origin:50% 100%}
+.px-near{right:1%;bottom:-3%;width:min(37vw,66svh);z-index:5;transform-origin:50% 100%}
+.px-mid img{filter:drop-shadow(0 14px 18px var(--pxsh))}
+.px-near img{filter:drop-shadow(0 18px 22px var(--pxsh))}
+.px-ground{left:-3%;right:-3%;bottom:-100vh;bottom:-100svh;height:calc(100svh + var(--gh));z-index:7}
+.px-ground svg{display:block;width:100%;height:var(--gh)}
+.px-ground path.f{fill:var(--pxg)}
+.px-ground path.l{fill:none;stroke:var(--pxline);stroke-width:3}
+.px-ground::after{content:"";position:absolute;left:0;right:0;top:calc(var(--gh) - 1px);bottom:0;background:var(--pxg)}
+
+.pxtw{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;align-items:center}
+.pxtw .wrap{width:100%}
+.pxtxt{width:min(42vw,560px);pointer-events:auto;will-change:transform,opacity}
+.pxtxt .eyebrow{margin-bottom:14px}
+.pxtxt h1{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.1;margin:0 0 .45em;letter-spacing:-.01em}
+.pxtxt h1.long{font-size:clamp(1.8rem,3.3vw,2.7rem)}
+.pxtxt h1.xl{font-size:clamp(1.6rem,2.8vw,2.3rem)}
+.pxtxt .lead{font-size:1.1rem;max-width:46ch;color:var(--muted);margin:0 0 1.3em}
+.pxtxt .facts{margin-top:20px}
+.v15 .pxtxt .lead{color:var(--muted)}
+
+/* появление */
+.pxjs .pxstage{opacity:0;animation:pxfb 0s 4s forwards}
+.pxready .pxstage{opacity:1;animation:none;transition:opacity .5s}
+@keyframes pxfb{to{opacity:1}}
+.pxready .px-mid img{animation:pxinM 1.5s cubic-bezier(.16,1,.3,1) .15s both}
+.pxready .px-near img{animation:pxinN 1.5s cubic-bezier(.16,1,.3,1) .3s both}
+.pxready .pxtxt>*{animation:pxinU 1s cubic-bezier(.16,1,.3,1) both}
+.pxready .pxtxt>:nth-child(2){animation-delay:.1s}.pxready .pxtxt>:nth-child(3){animation-delay:.2s}.pxready .pxtxt>:nth-child(4){animation-delay:.3s}
+@keyframes pxinM{from{transform:translateY(14%);opacity:0}to{transform:none;opacity:1}}
+@keyframes pxinN{from{transform:translateY(22%);opacity:0}to{transform:none;opacity:1}}
+@keyframes pxinU{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+
+/* что ниже первого экрана: первый блок выезжает на «холм» */
+.pxafter{position:relative;z-index:2;margin-top:-62vh;margin-top:-62svh;pointer-events:none}
+.pxafter>*{pointer-events:auto}
+.pxfirst{min-height:62vh;min-height:62svh;background:linear-gradient(transparent 62vh,var(--pxg) 62vh);background:linear-gradient(transparent 62svh,var(--pxg) 62svh)}
+.pxfirst>section{background:transparent!important}
+.pxmove .pxfirst{opacity:0;pointer-events:none;will-change:opacity,transform}
+.pxmove .pxfirst.on{pointer-events:auto}
+
+@media (max-width:899px),(max-aspect-ratio:1/1){
+  .pxs{--gh:clamp(56px,9svh,90px)}
+  .pxtw{align-items:flex-start;padding-top:6%}
+  .pxtxt{width:auto}
+  .pxtxt .eyebrow{font-size:.72rem;margin-bottom:10px}
+  .pxtxt h1{font-size:clamp(1.7rem,8vw,2.5rem)}
+  .pxtxt h1.long{font-size:clamp(1.45rem,6.4vw,2.1rem)}
+  .pxtxt h1.xl{font-size:clamp(1.3rem,5.6vw,1.9rem)}
+  .pxtxt .lead,.pxtxt .btn.ghost,.pxtxt .facts{display:none}
+  .px-mid{left:3%;width:min(62vw,40svh);bottom:-2%}
+  .px-near{right:-3%;width:min(62vw,36svh);bottom:-2%}
+}
+@media (min-width:900px) and (max-aspect-ratio:1/1){.px-mid{width:min(46vw,44svh)}.px-near{width:min(50vw,40svh)}}
+@media (min-width:900px) and (max-height:700px){.pxtxt .facts{display:none}}
+
+/* без движения: обычный первый экран, всё на своих местах */
+.pxno .pxs{height:auto}
+.pxno .pxstage{position:relative;top:0}
+.pxno .px{transform:none!important}
+.pxno .px-ground{bottom:0;height:var(--gh)}
+.pxno .px-ground::after{display:none}
+.pxno .pxtxt{transform:none!important;opacity:1!important}
+.pxno .pxafter{margin-top:0}
+.pxno .pxfirst{min-height:0;background:none;opacity:1!important;pointer-events:auto!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){
+  .pxs{height:auto}.pxstage{position:relative;top:0}.px-ground{bottom:0;height:var(--gh)}.px-ground::after{display:none}
+  .pxafter{margin-top:0}.pxfirst{min-height:0;background:none}
+  .pxready .px-mid img,.pxready .px-near img,.pxready .pxtxt>*{animation:none}
+}
+html[data-hc="1"] .px-paws,html[data-hc="1"] .px-ground{display:none!important}
+/* шапка над движущейся сценой: без размытия подложки, оно пересчитывается каждый кадр */
+.pxmove .hdr{-webkit-backdrop-filter:none;backdrop-filter:none}
+.pxmove .v01 .hdr{background:#f4fbf8}
+html[data-alt="1"].pxmove .v01 .hdr{background:#0e1f1b}
